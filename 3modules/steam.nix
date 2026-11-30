@@ -37,6 +37,7 @@ let
       find "$COMPATDATA" -name 'mesa_shader_cache*' -exec du -sh '{}' \;
       find "$HOME"/.cache -name 'mesa_shader_cache*' -exec du -sh '{}' \;
       find ~/.local/share/Steam/steamapps/compatdata/ -name '*-WindowsPlayer' -exec du -sh '{}' \;
+      find ~/.local/share/Steam/steamapps/compatdata/ -name 'dxvk' -exec du -sh '{}' \;
 
       echo "Look at all the CRUD that is accumulating..."
 
@@ -56,6 +57,7 @@ let
       rm -rvf "$HOME"/.cache/mesa_shader_cache* || true
       find "$COMPATDATA" -name 'mesa_shader_cache*' -exec rm -rvf '{}' + || true
       find ~/.local/share/Steam/steamapps/compatdata/ -name '*-WindowsPlayer' -exec rm -rvf '{}' + || true
+      find ~/.local/share/Steam/steamapps/compatdata/ -name 'dxvk' -exec rm -rvf '{}' + || true
     '';
   };
 
