@@ -104,7 +104,7 @@ in
         iftop.enable = true;
       };
 
-      rtinf.neovim.enable = true;
+      # rtinf.neovim.enable = true;
       # Force vim off, bcs of srvos
       programs.vim.defaultEditor = false;
 
