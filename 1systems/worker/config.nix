@@ -20,7 +20,6 @@
     gpu.type = "amd";
     kde.enable = true;
     steam.enable = true;
-    vscode.enable = true;
     misc = {
       bluetooth = true;
       #docker = true;

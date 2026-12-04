@@ -30,7 +30,6 @@
       enable = true;
       enableMonado = true;
     };
-    vscode.enable = true;
     misc = {
       docker = true;
       mpv = true;
