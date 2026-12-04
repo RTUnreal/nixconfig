@@ -104,7 +104,6 @@ in
         iftop.enable = true;
       };
 
-      # rtinf.neovim.enable = true;
       # Force vim off, bcs of srvos
       programs.vim.defaultEditor = false;
 
@@ -116,8 +115,6 @@ in
       ];
     })
     (mkIf (cfg.systemType == "desktop") {
-      rtinf.neovim.type = lib.mkDefault "desktop";
-
       console.keyMap = "de";
       services = {
         # Enable the X11 windowing system.

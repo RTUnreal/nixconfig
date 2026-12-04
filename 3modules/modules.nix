@@ -7,7 +7,6 @@
     ./gpu.nix
 
     ./misc.nix
-    ./nixvim.nix
     ./wireshark.nix
 
     ./magnet.nix

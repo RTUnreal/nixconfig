@@ -13,7 +13,6 @@
     };
     treefmt-nix.url = "github:numtide/treefmt-nix";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
-    nixvim.url = "github:nix-community/nixvim";
     srvos.url = "github:nix-community/srvos";
     nix-gaming = {
       url = "github:fufexan/nix-gaming";
@@ -102,97 +101,79 @@
               };
             };
 
-            packages =
-              let
-                mkNixVim =
-                  opt:
-                  inputs'.nixvim.legacyPackages.makeNixvim (
-                    import ./5pkgs/nixvim-config.nix {
-                      inherit (nixpkgs-unstable) lib;
-                      pkgs = inputs'.nixpkgs-unstable.legacyPackages;
-                    } opt
-                  );
-              in
-              {
-                nixvim = mkNixVim { };
-                nixvimDesktop = mkNixVim { enableDesktop = true; };
-                nixvimIDE = mkNixVim { enableIDEFeatures = true; };
-                nixvimTheFullPackage = mkNixVim {
-                  enableIDEFeatures = true;
-                  enableSillyFeatures = true;
-                };
+            packages = {
 
-                helix =
-                  (inputs.wrappers.wrapperModules.helix.apply {
-                    inherit pkgs;
-                    languages = {
-                      language-server.nixd.command = lib.getExe pkgs.nixd;
-                      language = [
-                        {
-                          name = "nix";
-                          formatter.command = lib.getExe pkgs.nixfmt;
-                          auto-format = true;
-                        }
-                        {
-                          name = "cpp";
-                          formatter.command = "clang-format";
-                          auto-format = true;
-                        }
-                      ];
-                    };
-                  }).wrapper;
+              helix =
+                (inputs.wrappers.wrapperModules.helix.apply {
+                  inherit pkgs;
+                  languages = {
+                    language-server.nixd.command = lib.getExe pkgs.nixd;
+                    language = [
+                      {
+                        name = "nix";
+                        formatter.command = lib.getExe pkgs.nixfmt;
+                        auto-format = true;
+                      }
+                      {
+                        name = "cpp";
+                        formatter.command = "clang-format";
+                        auto-format = true;
+                      }
+                    ];
+                  };
+                }).wrapper;
 
-                jmusicbot = pkgs.callPackage ./5pkgs/jmusicbot.nix { };
+              jmusicbot = pkgs.callPackage ./5pkgs/jmusicbot.nix { };
 
-                chaosctrl = pkgs.callPackage ./5pkgs/chaosctrl { };
+              chaosctrl = pkgs.callPackage ./5pkgs/chaosctrl { };
 
-                rtinf-search = inputs'.search.packages.mkMultiSearch {
-                  title = "RTUnreal's Search";
-                  scopes = [
-                    {
-                      optionsJSON =
-                        (import "${inputs.nixpkgs}/nixos/release.nix" { }).options + "/share/doc/nixos/options.json";
-                      name = "NixOS";
-                      urlPrefix = "https://github.com/NixOS/nixpkgs/tree/${inputs.nixpkgs.rev}/";
-                    }
-                    {
-                      optionsJSON = inputs'.nixos-router.packages.optionsJSON + "/share/doc/nixos/options.json";
-                      urlPrefix = "https://github.com/chayleaf/nixos-router/blob/${inputs.nixos-router.rev}/";
-                    }
-                  ];
-                };
-
-                overte-vr = pkgs.callPackage ./5pkgs/overte-vr { };
-                overte-vr-appimage =
-                  inputs'.nixpkgs-unstable.legacyPackages.callPackage ./5pkgs/overte-vr-appimage.nix
-                    { };
-
-                deploy-local = pkgs.writeShellApplication {
-                  name = "deploy-local";
-                  runtimeInputs = [
-                    pkgs.nixos-rebuild-ng
-                    pkgs.nix-output-monitor
-                    inputs'.clan-core.packages.clan-cli
-                  ];
-                  text = ''
-                    hostname="$(cat /etc/hostname)"
-                    export tmpdir
-                    tmpdir="$(mktemp -d)"
-                    clan vars upload "$hostname" --directory="$tmpdir"
-                    export secretdir
-                    secretdir=/etc/secret-vars
-                    sudo bash <<EOF
-                    rm -rf "$secretdir"
-                    mkdir -p "$secretdir"
-                    mv "$tmpdir"/* "$secretdir"
-                    chmod 700 "$secretdir"
-                    chmod 400 "$secretdir"/secrets.tar.gz "$secretdir"/secrets_for_users.tar.gz
-                    rm -rf "$tmpdir"
-                    nixos-rebuild switch --flake . --log-format internal-json --show-trace -v |& nom --json
-                    EOF
-                  '';
-                };
+              rtinf-search = inputs'.search.packages.mkMultiSearch {
+                title = "RTUnreal's Search";
+                scopes = [
+                  {
+                    optionsJSON =
+                      (import "${inputs.nixpkgs}/nixos/release.nix" { }).options + "/share/doc/nixos/options.json";
+                    name = "NixOS";
+                    urlPrefix = "https://github.com/NixOS/nixpkgs/tree/${inputs.nixpkgs.rev}/";
+                  }
+                  {
+                    optionsJSON = inputs'.nixos-router.packages.optionsJSON + "/share/doc/nixos/options.json";
+                    urlPrefix = "https://github.com/chayleaf/nixos-router/blob/${inputs.nixos-router.rev}/";
+                  }
+                ];
               };
+
+              overte-vr = pkgs.callPackage ./5pkgs/overte-vr { };
+              overte-vr-appimage =
+                inputs'.nixpkgs-unstable.legacyPackages.callPackage ./5pkgs/overte-vr-appimage.nix
+                  { };
+
+              deploy-local = pkgs.writeShellApplication {
+                name = "deploy-local";
+                runtimeInputs = [
+                  pkgs.nixos-rebuild-ng
+                  pkgs.nix-output-monitor
+                  inputs'.clan-core.packages.clan-cli
+                ];
+                text = ''
+                  hostname="$(cat /etc/hostname)"
+                  export tmpdir
+                  tmpdir="$(mktemp -d)"
+                  clan vars upload "$hostname" --directory="$tmpdir"
+                  export secretdir
+                  secretdir=/etc/secret-vars
+                  sudo bash <<EOF
+                  rm -rf "$secretdir"
+                  mkdir -p "$secretdir"
+                  mv "$tmpdir"/* "$secretdir"
+                  chmod 700 "$secretdir"
+                  chmod 400 "$secretdir"/secrets.tar.gz "$secretdir"/secrets_for_users.tar.gz
+                  rm -rf "$tmpdir"
+                  nixos-rebuild switch --flake . --log-format internal-json --show-trace -v |& nom --json
+                  EOF
+                '';
+              };
+            };
             devShells.default = pkgs.mkShell { packages = [ inputs'.clan-core.packages.clan-cli ]; };
           };
         clan = {

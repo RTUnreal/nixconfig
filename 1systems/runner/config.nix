@@ -23,7 +23,6 @@
       enable = true;
       cpuType = "amd";
     };
-    neovim.type = "full";
     gpu.type = "amd";
     kde.enable = true;
     steam = {
