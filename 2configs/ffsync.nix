@@ -11,7 +11,10 @@
     };
     settings.port = 8008;
     secrets = "/root/ffsync-secrets";
-    database.createLocally = true;
+    database = {
+      type = "mysql";
+      createLocally = true;
+    };
   };
   services.mysql.package = lib.mkDefault pkgs.mariadb;
 }

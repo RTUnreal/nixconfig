@@ -1,9 +1,9 @@
 {
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     retiolum.url = "github:Mic92/retiolum";
@@ -219,7 +219,8 @@
                     };
                     nixpkgs = {
                       hostPlatform = system;
-                      config.allowUnfreePredicate = lib.mkIf (allowedUnfree != [ ]) (
+                      config.allowUnfreePredicate = (
+                        # lib.mkIf (allowedUnfree != [ ]) (
                         pkg: builtins.elem (lib.getName pkg) allowedUnfree
                       );
                       config.permittedInsecurePackages = allowedInsecure;

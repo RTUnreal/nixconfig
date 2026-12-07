@@ -3,7 +3,6 @@
 {
   services.home-assistant = {
     enable = true;
-    openFirewall = true;
     extraComponents = [
       # List of components required to complete the onboarding
       "default_config"
@@ -49,6 +48,8 @@
       };
     };
   };
+
+  networking.firewall.allowedTCPPorts = [ 8123 ];
 
   # needs access to /proc/cpuinfo
   systemd.services."wyoming-faster-whisper-de".serviceConfig.ProcSubset = lib.mkForce "all";

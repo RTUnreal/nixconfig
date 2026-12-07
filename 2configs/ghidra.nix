@@ -55,7 +55,7 @@ in
       serviceConfig = {
         ExecStart = lib.concatStringsSep " " (
           lib.flatten [
-            "${pkgs.openjdk21_headless}/bin/java"
+            "${pkgs.openjdk25_headless}/bin/java"
             ghidraJavaOpts
             "-classpath"
             ghidraClasspath

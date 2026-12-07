@@ -64,6 +64,8 @@
     wireguard.interfaces.wg0.generatePrivateKeyFile = true;
   };
 
+  # FIXME: 2026-12-07 failed to update to v18, bcs of nextcloud. will try later
+  services.postgresql.package = pkgs.postgresql_17;
   environment.systemPackages = [
     (pkgs.writeScriptBin "upgrade-pg-cluster" ''
       set -eux
@@ -71,10 +73,10 @@
       systemctl stop postgresql
 
       # XXX replace `<new version>` with the psqlSchema here
-      export NEWDATA="/var/lib/postgresql/14"
+      export NEWDATA="/var/lib/postgresql/18"
 
       # XXX specify the postgresql package you'd like to upgrade to
-      export NEWBIN="${pkgs.postgresql_14}/bin"
+      export NEWBIN="${pkgs.postgresql_18}/bin"
 
       export OLDDATA="${config.services.postgresql.dataDir}"
       export OLDBIN="${config.services.postgresql.package}/bin"

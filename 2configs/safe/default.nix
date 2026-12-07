@@ -47,7 +47,6 @@ in
         datadir = "${storageMountPoint}/nextcloud";
         config = {
           dbtype = "pgsql";
-          adminpassFile = "/var/lib/nextcloud/adminpw";
         };
         database.createLocally = true;
         extraApps = with pkgs."nextcloud${toString version}Packages".apps; {
