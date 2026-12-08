@@ -290,7 +290,6 @@ in
           #texlive.combined.scheme-full
           #texstudio
           telegram-desktop
-          hexchat
           vlc
           nextcloud-client
           freerdp
