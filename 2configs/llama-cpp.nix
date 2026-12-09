@@ -84,7 +84,7 @@ in
       );
     };
   };
-  networking.firewall.allowedTCPPorts = [ config.services.llama-cpp.port ];
+  networking.firewall.allowedTCPPorts = [ config.services.llama-cpp.settings.port ];
 
   environment.systemPackages = [
     llama-monitor
