@@ -36,7 +36,8 @@ in
       models-preset = pkgs.writeText "llama-models.ini" (
         lib.generators.toINI { } {
           "Qwen3.6-35B-A3B" = {
-            hf-repo = "unsloth/Qwen3.6-35B-A3B-MTP-GGUF";
+            # hf-repo = "unsloth/Qwen3.6-35B-A3B-MTP-GGUF";
+            hf-repo = "LMLiutenant/Qwen3.6-35B-A3B-abliterated-v2-gguf:Q4_K_M";
 
             # 16 GB VRAM: keep attention + KV on GPU, push some MoE experts to CPU.
             # Lower this number until you run out of VRAM, then back off by 1-2.
@@ -52,8 +53,8 @@ in
             threads-batch = "8";
             parallel = "1";
 
-            spec-type = "draft-mtp";
-            spec-draft-n-max = "3";
+            # spec-type = "draft-mtp";
+            # spec-draft-n-max = "3";
 
             temp = "0.6";
             top-p = "0.95";
