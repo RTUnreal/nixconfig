@@ -11,5 +11,10 @@ appimageTools.wrapType2 rec {
     hash = "sha256-zR5hoDUfDt+uEj5zSoOP+VNmJYEdU+sYcvmPnsZbNtI=";
   };
 
+  extraEnv = {
+    QT_PLUGIN_PATH = "";
+    QML_PLUGIN_PATH = "";
+  };
+
   extraPkgs = pkgs: [ pkgs.libgpg-error ];
 }
