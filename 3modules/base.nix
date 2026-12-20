@@ -159,6 +159,7 @@ in
           ffmpeg
           btop
           nix-output-monitor
+          wl-clipboard
 
           # crypt tools
           age
