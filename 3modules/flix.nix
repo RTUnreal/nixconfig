@@ -26,7 +26,7 @@ in
             wgConfPath = mkOption {
               type = types.str;
               example = "/var/lib/";
-              description = lib.mdDoc "`/sys/acpi/backlight` display name";
+              description = lib.mdDoc "config for wg vpn";
             };
           };
         }
@@ -86,14 +86,20 @@ in
 
       systemd.services.transmission-netns = {
         bindsTo = [ "netns@transmission.service" ];
-        after = [ "netns@transmission.service" ];
+        after = [
+          "netns@transmission.service"
+          "network-online.target"
+          "systemd-networkd.service"
+        ];
+        wants = [ "network-online.target" ];
         path = [
           pkgs.iproute2
           pkgs.wireguard-tools
+          pkgs.dig.host
         ];
         script = ''
           set -efux
-          until ${pkgs.dig.host}/bin/host europe.vpn.airdns.org; do sleep; done
+          until host europe.vpn.airdns.org; do sleep 1; done
 
           ip link del t2 || :
           ip -n transmission link set lo up
