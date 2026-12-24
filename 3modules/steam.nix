@@ -159,13 +159,7 @@ in
           enable = true;
           defaultRuntime = true;
           highPriority = true;
-          package =
-            if cfg.enableSlimeVR then
-              nixpkgs-unstable.monado-solarxr.overrideAttrs (prev: {
-                patches = prev.patches ++ [ ./monado-solarxr.patch ];
-              })
-            else
-              nixpkgs-unstable.monado;
+          package = if cfg.enableSlimeVR then nixpkgs-unstable.monado-solarxr else nixpkgs-unstable.monado;
         };
         systemd.user.services."monado".environment = {
           STEAMVR_LH_ENABLE = "1";
