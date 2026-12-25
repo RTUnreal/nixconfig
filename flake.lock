@@ -38,11 +38,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798089906,
-        "narHash": "sha256-5r4AYI+kJMn323EBd0amECDp23jcI2K3/RKJR5ZT170=",
-        "rev": "7c01dbe8fe8cc6b23c30efdee4e25486bf8df330",
+        "lastModified": 1798212202,
+        "narHash": "sha256-ThO31mEr0aMs82W8sNQytLlSIECyBPAv2gPpV7J90Gc=",
+        "rev": "7f370d1e986525a9d9e6ebf3c02a5e26a85fe65b",
         "type": "tarball",
-        "url": "https://git.clan.lol/api/v1/repos/clan/clan-core/archive/7c01dbe8fe8cc6b23c30efdee4e25486bf8df330.tar.gz"
+        "url": "https://git.clan.lol/api/v1/repos/clan/clan-core/archive/7f370d1e986525a9d9e6ebf3c02a5e26a85fe65b.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -86,11 +86,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798017113,
-        "narHash": "sha256-hngcWlVe5ZsI7s/ZlBYckcX9Geg89+nl972k6vRusgA=",
-        "rev": "1b1dc8c4ca25db9ddcbfb36f4b3a7488ce7d7e10",
+        "lastModified": 1798193485,
+        "narHash": "sha256-3UEIoxkjmZ+YAXF76Ttby31WPet+eIQ4GwlcmW9nr6Y=",
+        "rev": "3a8bad7a6a14fce93cc23ff1d20b558e5a6755a7",
         "type": "tarball",
-        "url": "https://git.clan.lol/api/v1/repos/clan/data-mesher/archive/1b1dc8c4ca25db9ddcbfb36f4b3a7488ce7d7e10.tar.gz"
+        "url": "https://git.clan.lol/api/v1/repos/clan/data-mesher/archive/3a8bad7a6a14fce93cc23ff1d20b558e5a6755a7.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -357,11 +357,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798080790,
-        "narHash": "sha256-nOjPL0NfO836BxpDrlDf9V6fc4E1xY+V0VRdloi/gY8=",
+        "lastModified": 1798120042,
+        "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "03328712e1367c47ebbc7658960ccce8d7b12457",
+        "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
         "type": "github"
       },
       "original": {
@@ -453,11 +453,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797933450,
-        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
+        "lastModified": 1798198005,
+        "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
+        "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
         "type": "github"
       },
       "original": {
@@ -502,11 +502,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797493581,
-        "narHash": "sha256-TqYGLvvevR9E1EF4SG3Juq2yTNZ3bhzbSDR5BchNoX4=",
-        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "lastModified": 1798117420,
+        "narHash": "sha256-Pp3EfeqvOS99ah6ToPRxaZVO2Nim5IKTtqP9lajY4mE=",
+        "rev": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1144026.1e69be93f906/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1151133.c6886d43ba48/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -523,11 +523,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1798091808,
-        "narHash": "sha256-rc8c9IDJDhBU2DN7DSl9pq0RkcZHMPGmhyIzmRRFuo4=",
+        "lastModified": 1798174016,
+        "narHash": "sha256-Lm5L5yrWsn1I8tMB4OJPt7NToDiF5Qp1z1MhEbhA9Yo=",
         "owner": "nix-community",
         "repo": "nixpkgs-xr",
-        "rev": "8884a5ed54eb36e490a3c73352d387b63c1e63f5",
+        "rev": "fd9fec9f1eb883e0dcab5033c6598e8b2cabccda",
         "type": "github"
       },
       "original": {
@@ -554,11 +554,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -628,11 +628,11 @@
     },
     "nixpkgs_8": {
       "locked": {
-        "lastModified": 1797809579,
-        "narHash": "sha256-EuwULNDYE2247h7pxz+Y/OJamL1e20TrwM4b8r6Ysd8=",
+        "lastModified": 1798068300,
+        "narHash": "sha256-gQyrbvlxBSmtljjImLfVQ4Lwve2byQSWufjuZJlOPIM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "34bccf30bea446ce0b30e532cb852c163cb7d50c",
+        "rev": "4365aeb21ac258ef204a20bb47ad3c797ffdca85",
         "type": "github"
       },
       "original": {
@@ -778,11 +778,11 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1797820607,
-        "narHash": "sha256-sDyYFPVn1+oMbMQyTBemFY7yQUg9gdIXWDh8FCm2Bro=",
+        "lastModified": 1798169884,
+        "narHash": "sha256-GVPBVf1W/HwaICYmiPqXqTSns9tFxEB5FKj8tI9dzRQ=",
         "owner": "nix-community",
         "repo": "srvos",
-        "rev": "bcaa6266427d0390704e6c72058037130a656864",
+        "rev": "09c824a3f9fa15ba4c6a9cfd6a7242cdc8e50a69",
         "type": "github"
       },
       "original": {
