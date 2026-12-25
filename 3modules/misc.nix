@@ -38,7 +38,7 @@ in
       };
     })
     (mkIf cfg.adb {
-      programs.adb.enable = true;
+      environment.systemPackages = [ pkgs.android-tools ];
     })
     (mkIf cfg.docker {
       virtualisation.docker.enable = true;
