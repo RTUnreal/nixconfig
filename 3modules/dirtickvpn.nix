@@ -469,16 +469,9 @@ in
     };
     systemd.services = mkIf config.systemd.network.enable (
       builtins.listToAttrs (
-        map (
-          name:
-          nameValuePair "wireguard-${name}" {
-            wants = [ "network-online.target" ];
-            after = [
-              "systemd-networkd.service"
-              "network-online.target"
-            ];
-          }
-        ) (builtins.attrNames kernelInterfaces)
+        map (name: nameValuePair "wireguard-${name}" { after = [ "systemd-networkd.service" ]; }) (
+          builtins.attrNames kernelInterfaces
+        )
       )
     );
 
