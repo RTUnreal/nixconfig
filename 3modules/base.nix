@@ -201,7 +201,7 @@ in
               lib.pipe selflib.hosts [
                 builtins.attrValues
                 (builtins.concatMap (
-                  h: (builtins.map (k: (builtins.concatStringsSep "," h.hostNames) + " " + k) h.sshHostKeys)
+                  h: (map (k: (builtins.concatStringsSep "," h.hostNames) + " " + k) h.sshHostKeys)
                 ))
                 (builtins.concatStringsSep "\n")
                 (t: t + "\n")
@@ -211,9 +211,7 @@ in
         };
         appimage = {
           enable = true;
-          package = nixpkgs-unstable.appimage-run.override {
-            extraPkgs = pkgs: [ nixpkgs-unstable.libgpg-error ];
-          };
+          package = nixpkgs-unstable.appimage-run;
           binfmt = true;
         };
         partition-manager.enable = true;
@@ -245,7 +243,7 @@ in
           ];
           jails = mkIf config.services.nginx.enable {
             nginx-botsearch.settings.port = mkDefault (
-              concatMapStringsSep "," builtins.toString [
+              concatMapStringsSep "," toString [
                 80
                 443
               ]
